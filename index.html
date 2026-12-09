@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HistòriaPAU · Illes Balears (UIB) | Tema 1: Prehistòria fins als Reis Catòlics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .tab-active {
+      border-bottom: 2px solid #2563eb;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+    .card-drag {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card-drag:hover {
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          H
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 text-lg tracking-tight">Història<span class="text-blue-600">PAU</span></span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-medium bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full border border-blue-200">
+            Illes Balears · UIB 2026-27
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">Bloc A · Tema 1</span>
+      </div>
+    </div>
+
+    <!-- Sub-navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex gap-6 overflow-x-auto text-sm text-slate-600">
+      <button onclick="switchTab('simulador')" id="tab-simulador" class="py-3 whitespace-nowrap tab-active">
+        🎯 Simulador Apartat A.4 (Cronologia)
+      </button>
+      <button onclick="switchTab('teoria')" id="tab-teoria" class="py-3 whitespace-nowrap hover:text-slate-900">
+        📖 Teoria Cronològica (Prehistòria - 1474)
+      </button>
+      <button onclick="switchTab('timeline')" id="tab-timeline" class="py-3 whitespace-nowrap hover:text-slate-900">
+        ⏳ Línia del Temps Visual
+      </button>
+      <button onclick="switchTab('criteris')" id="tab-criteris" class="py-3 whitespace-nowrap hover:text-slate-900">
+        📋 Criteris Oficials UIB
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Banner Info -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white shadow-md mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+            <span>CURS 2026-2027 · BOIB 103</span>
+            <span>•</span>
+            <span>EXCLUSIU APARTAT A.4 (1 PUNT)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            De la Prehistòria als Reis Catòlics
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base mt-1 max-w-2xl">
+            En la PAU de les Illes Balears, aquest bloc entra únicament per ordenar cronològicament 4 fets, personatges o conceptes de més antic a més recent (Apartat A.4).
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 shrink-0 text-center">
+          <div class="text-xs uppercase tracking-wider text-blue-100 font-semibold">La teva puntuació</div>
+          <div class="text-3xl font-extrabold mt-0.5"><span id="score-val">0</span> <span class="text-base font-normal text-blue-200">pts</span></div>
+          <div class="text-xs text-blue-200 mt-0.5"><span id="rounds-val">0</span> rondes completades</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: SIMULADOR APARTAT A.4 -->
+    <section id="view-simulador" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Exercici Oficial · Apartat A.4</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-0.5">Ordena de més antic (1) a més recent (4)</h2>
+            <p class="text-sm text-slate-500 mt-1">Usa les fletxes <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-xs">↑</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-xs">↓</kbd> o arrossega les targetes per col·locar-les en ordre cronològic.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-scope" onchange="newRound()" class="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Mix Oficial (Península + Balears)</option>
+              <option value="balears">Només Illes Balears</option>
+              <option value="peninsula">Només Península Ibèrica</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cards Container -->
+        <div id="quiz-list" class="my-6 space-y-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="quiz-feedback" class="hidden rounded-xl p-4 mb-6 text-sm"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="checkOrder()" id="btn-check" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-sm transition cursor-pointer">
+            Comprovar ordre (1 punt)
+          </button>
+          <button onclick="newRound()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold rounded-xl transition cursor-pointer">
+            ↻ Nova ronda (4 nous)
+          </button>
+        </div>
+      </div>
+
+      <!-- Tips Box -->
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900 flex gap-3 items-start">
+        <span class="text-lg">💡</span>
+        <div>
+          <strong>Truc d'examen UIB:</strong> A l'apartat A.4 no et demanen posar la data exacta, només l'ordre correcte. Tot i això, tenir memoritzades les fites clau (ex: <em>218 aC romans · 711 musulmans · 902 Illes Orientals · 1229 Conquesta de Mallorca · 1469 Matrimoni Reis Catòlics</em>) t'assegura 1 punt ràpid en menys de 2 minuts.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEORIA CRONOLÒGICA -->
+    <section id="view-teoria" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row gap-3 justify-between">
+        <input type="text" id="search-input" onkeyup="renderTheory()" placeholder="Cerca fita, any, personatge o paraula clau (ex: Jaume I, Visigots, Talaiòtic...)" class="flex-1 border border-slate-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select id="era-filter" onchange="renderTheory()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white font-medium text-slate-700">
+          <option value="all">Totes les etapes</option>
+          <option value="Prehistòria i Protohistòria">1. Prehistòria i Pobles Preromans</option>
+          <option value="Hispània Romana">2. Hispània Romana</option>
+          <option value="Regne Visigot">3. Regne Visigot</option>
+          <option value="Al-Àndalus i Regnes Cristians">4. Edat Mitjana (Al-Àndalus i Corona d'Aragó)</option>
+          <option value="Baixa Edat Mitjana i Reis Catòlics">5. Crisis baixmedievals i Reis Catòlics</option>
+        </select>
+      </div>
+
+      <div id="theory-container" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 3: LÍNIA DEL TEMPS VISUAL -->
+    <section id="view-timeline" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 mb-1">Eix Cronològic Essencial (Prehistòria – 1479)</h2>
+        <p class="text-sm text-slate-500 mb-6">Comparativa paral·lela entre els processos de la Península Ibèrica i les Illes Balears.</p>
+        <div id="timeline-container" class="relative border-l-2 border-blue-200 ml-4 space-y-6 py-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CRITERIS OFICIALS UIB -->
+    <section id="view-criteris" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Com s'avalua aquest bloc a la PAU (Curs 2026-27)</h2>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+            <h3 class="font-bold text-blue-900 mb-1">📌 On entra aquest tema?</h3>
+            <p class="text-blue-800">Segons la concreció curricular de la UIB (BOIB 103), el <strong>Bloc A (Dels pobles preromans al segle XVIII)</strong> queda circumscrit a dues preguntes breus:</p>
+            <ul class="list-disc ml-5 mt-2 space-y-1 text-blue-800">
+              <li><strong>Apartat A.4 (1 punt):</strong> Ordenar cronològicament 4 conceptes, personatges o fets des dels pobles preromans fins al segle XVIII.</li>
+              <li><strong>Apartat A.3 (1 punt):</strong> Pregunta breu o esquema temàtic entre els <em>Reis Catòlics i el segle XVIII</em> (Tema 2).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+            <h3 class="font-bold text-emerald-900 mb-1">✅ Criteris de correcció UIB (Apartat A.4)</h3>
+            <ul class="list-disc ml-5 mt-2 space-y-1 text-emerald-800">
+              <li><strong>1,00 punt:</strong> Si els 4 elements estan ordenats de manera totalment correcta (de més antic a més recent).</li>
+              <li><strong>0,00 punts:</strong> Si hi ha qualsevol error en la seqüència cronològica (no se solen donar puntuacions parcials en aquest apartat).</li>
+              <li><strong>Àmbit geogràfic:</strong> Es combinen fets generals d'Espanya amb fets específics de les Illes Balears.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 text-xs text-slate-500">
+          <strong>Fonts oficials i bibliografia de referència:</strong> Universitat de les Illes Balears (UIB) · Matriu d'especificacions PAU Història d'Espanya 2026-27 (BOIB núm. 103, 4 d'agost de 2025) · Joseph Pérez, <em>Historia de España</em> (Crítica) · Pere Fullana i Antoni Marimon, <em>Història de les Illes Balears</em>.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+      <span><strong>HistòriaPAU · Illes Balears</strong> — Preparació rigorosa basada en els criteris oficials UIB.</span>
+      <span>Bloc A · Tema 1 (Prehistòria – Reis Catòlics)</span>
+    </div>
+  </footer>
+
+  <script>
+    // Base de dades rigorosa d'esdeveniments cronològics (Península + Illes Balears)
+    const EVENTS_DB = [
+      // 1. Prehistòria i Protohistòria
+      { id: 1, year: -800000, dateLabel: "c. 800.000 aC", title: "Homo antecessor a Atapuerca", desc: "Restes humanes més antigues documentades a la Península Ibèrica (Paleolític inferior).", era: "Prehistòria i Protohistòria", scope: "peninsula" },
+      { id: 2, year: -15000, dateLabel: "c. 15.000 aC", title: "Pintures rupestres d'Altamira", desc: "Art rupestre francocantàbric (policrom i naturalista) del Paleolític superior.", era: "Prehistòria i Protohistòria", scope: "peninsula" },
+      { id: 3, year: -2200, dateLabel: "c. 2200 aC", title: "Primers pobladors estables de les Balears", desc: "Arribada de comunitats del Calcolític (cultura campaniforme i primers sepulcres megalítics).", era: "Prehistòria i Protohistòria", scope: "balears" },
+      { id: 4, year: -1600, dateLabel: "c. 1600 - 1000 aC", title: "Cultura pretalaiòtica i les Navetes", desc: "Construcció de navetes d'habitació i d'enterrament (com la Naveta des Tudons a Menorca).", era: "Prehistòria i Protohistòria", scope: "balears" },
+      { id: 5, year: -1000, dateLabel: "c. 1000 - 123 aC", title: "Cultura Talaiòtica a Mallorca i Menorca", desc: "Sorgiment dels talaiots (torres defensives/comunitàries), taules i poblats emmurallats.", era: "Prehistòria i Protohistòria", scope: "balears" },
+      { id: 6, year: -800, dateLabel: "Segles IX - VIII aC", title: "Fundació de Gadir (Cadis) pels fenicis", desc: "Colonització fenícia al sud peninsular; introducció de l'escriptura, el torn terrisser i la metal·lúrgia del ferro.", era: "Prehistòria i Protohistòria", scope: "peninsula" },
+      { id: 7, year: -654, dateLabel: "654 aC", title: "Fundació fenícia d'Ebusus (Eivissa)", desc: "Establiment d'un enclavament comercial estratègic a Eivissa, posteriorment gran centre púnic (cartaginès).", era: "Prehistòria i Protohistòria", scope: "balears" },
+      { id: 8, year: -575, dateLabel: "c. 575 aC", title: "Fundació grega d'Emporion (Empúries)", desc: "Colonització grega focense al nord-est peninsular; comerç i contacte amb els pobles ibers.", era: "Prehistòria i Protohistòria", scope: "peninsula" },
+      { id: 9, year: -237, dateLabel: "237 aC", title: "Desembarcament cartaginès d'Amílcar Barca", desc: "Inici del domini militar cartaginès al sud i llevant peninsular (fundació de Qart Hadasht / Cartagena).", era: "Prehistòria i Protohistòria", scope: "peninsula" },
+
+      // 2. Hispània Romana
+      { id: 10, year: -218, dateLabel: "218 aC", title: "Desembarcament romà a Empúries (Segona Guerra Púnica)", desc: "Inici de la conquesta romana d'Hispània amb els germans Escipió.", era: "Hispània Romana", scope: "peninsula" },
+      { id: 11, year: -133, dateLabel: "133 aC", title: "Caiguda de Numància", desc: "Fi de les guerres celtibèriques i lusitanes (mort de Viriat el 139 aC); consolidació del domini romà interior.", era: "Hispània Romana", scope: "peninsula" },
+      { id: 12, year: -123, dateLabel: "123 aC", title: "Conquesta romana de les Balears per Quint Cecili Metel", desc: "Incorporació de Mallorca i Menorca a Roma; fundació de Palma i Pollentia.", era: "Hispània Romana", scope: "balears" },
+      { id: 13, year: -19, dateLabel: "19 aC", title: "Fi de les Guerres Càntabres (August)", desc: "Sotmetiment de càntabres i àsturs; culminació total de la conquesta militar d'Hispània.", era: "Hispània Romana", scope: "peninsula" },
+      { id: 14, year: 74, dateLabel: "74 dC", title: "Edicte de Llatinitat de Vespasià", desc: "Concessió del dret llatí als municipis hispans, accelerant la romanització jurídica i urbana.", era: "Hispània Romana", scope: "peninsula" },
+      { id: 15, year: 212, dateLabel: "212 dC", title: "Edicte de Caracal·la", desc: "Extensió de la ciutadania romana a tots els habitants lliures de l'Imperi.", era: "Hispània Romana", scope: "peninsula" },
+      { id: 16, year: 380, dateLabel: "380 dC", title: "Edicte de Tessalònica (Teodosi I)", desc: "El cristianisme esdevé la religió oficial de l'Imperi Romà.", era: "Hispània Romana", scope: "peninsula" },
+
+      // 3. Regne Visigot
+      { id: 17, year: 409, dateLabel: "409", title: "Invasió de sueus, vàndals i alans a Hispània", desc: "Trencament de les fronteres romanes; entrada dels pobles germànics a la Península.", era: "Regne Visigot", scope: "peninsula" },
+      { id: 18, year: 455, dateLabel: "455", title: "Ocupació vàndala de les Illes Balears", desc: "Els vàndals de Genseric incorporen les Balears al seu regne nord-africà fins a la conquesta bizantina del 534.", era: "Regne Visigot", scope: "balears" },
+      { id: 19, year: 507, dateLabel: "507", title: "Batalla de Vouillé i Regne Visigot de Toledo", desc: "Els francs expulsen els visigots de la Gàl·lia i aquests estableixen la seva capital a Toledo.", era: "Regne Visigot", scope: "peninsula" },
+      { id: 20, year: 534, dateLabel: "534", title: "Domini bizantí de les Illes Balears (Justinià I)", desc: "Les tropes del general Belisari incorporen les Balears a l'Imperi Romà d'Orient.", era: "Regne Visigot", scope: "balears" },
+      { id: 21, year: 589, dateLabel: "589", title: "III Concili de Toledo (Conversió de Recared)", desc: "Unitat religiosa del regne visigot mitjançant la conversió al catolicisme.", era: "Regne Visigot", scope: "peninsula" },
+      { id: 22, year: 654, dateLabel: "654", title: "Promulgació del Liber Iudiciorum (Recesvint)", desc: "Unificació legislativa per a hispanoromans i visigots en un únic codi de lleis.", era: "Regne Visigot", scope: "peninsula" },
+
+      // 4. Al-Àndalus i Regnes Cristians
+      { id: 23, year: 711, dateLabel: "711", title: "Batalla de Guadalete i inici d'Al-Àndalus", desc: "Derrota del rei visigot Roderic davant les tropes musulmanes de Tàriq i Mussa.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 24, year: 722, dateLabel: "722", title: "Batalla de Covadonga", desc: "Victòria de Pelai a Astúries; inici simbòlic dels nuclis de resistència cristiana al nord.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 25, year: 756, dateLabel: "756", title: "Emirat Independent de Còrdova (Abderraman I)", desc: "Independència política d'Al-Àndalus respecte al califat abbàssida de Bagdad.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 26, year: 902, dateLabel: "902", title: "Incorporació de les Illes Orientals al-Àndalus", desc: "Issam al-Khawlani conquereix Mallorca per a l'Emirat de Còrdova (Madina Mayurqa).", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+      { id: 27, year: 929, dateLabel: "929", title: "Proclamació del Califat de Còrdova (Abderraman III)", desc: "Màxima esplendor política, econòmica i cultural d'Al-Àndalus (independència religiosa).", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 28, year: 1031, dateLabel: "1031", title: "Caiguda del Califat de Còrdova i Primers Regnes de Taifes", desc: "Fragmentació d'Al-Àndalus en petits regnes independents (inclosa la Taifa de Dénia i les Balears).", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 29, year: 1085, dateLabel: "1085", title: "Conquesta cristiana de Toledo (Alfons VI)", desc: "Avanç cristià fins al riu Tajo; provoca l'entrada dels almoràvits a la Península.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 30, year: 1137, dateLabel: "1137", title: "Unió dinàstica de la Corona d'Aragó", desc: "Compromís matrimonial entre Ramon Berenguer IV (comte de Barcelona) i Peronella d'Aragó.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 31, year: 1212, dateLabel: "1212", title: "Batalla de Las Navas de Tolosa", desc: "Victòria decisiva de la coalició cristiana sobre els almohades; obertura de la vall del Guadalquivir.", era: "Al-Àndalus i Regnes Cristians", scope: "peninsula" },
+      { id: 32, year: 1229, dateLabel: "1229", title: "Conquesta de Mallorca per Jaume I", desc: "Desembarcament a Santa Ponça i presa de Madina Mayurqa (31 de desembre); creació del Regne de Mallorca.", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+      { id: 33, year: 1230, dateLabel: "1230", title: "Carta de Franquesa de Mallorca", desc: "Atorgada per Jaume I per afavorir la repoblació cristiana i establir els privilegis jurídics del nou regne.", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+      { id: 34, year: 1235, dateLabel: "1235", title: "Conquesta d'Eivissa i Formentera", desc: "Expedició liderada per Guillem de Montgrí, Bernat de Santa Eugènia i Nunó Sanç.", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+      { id: 35, year: 1276, dateLabel: "1276", title: "Creació del Regne privatiu de Mallorca (Jaume II)", desc: "Testament de Jaume I que divideix els seus territoris entre Pere el Gran i Jaume II de Mallorca.", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+      { id: 36, year: 1287, dateLabel: "1287", title: "Conquesta de Menorca per Alfons el Liberal", desc: "Fi del domini islàmic a Menorca (tractat de Sent Agayz) i incorporació plena a la Corona d'Aragó.", era: "Al-Àndalus i Regnes Cristians", scope: "balears" },
+
+      // 5. Baixa Edat Mitjana i Reis Catòlics
+      { id: 37, year: 1343, dateLabel: "1343", title: "Reincorporació del Regne de Mallorca a la Corona d'Aragó", desc: "Pere el Cerimoniós destrona Jaume III de Mallorca i reintegra les illes a la Corona d'Aragó.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "balears" },
+      { id: 38, year: 1348, dateLabel: "1348", title: "Arribada de la Pesta Negra", desc: "Crisi demogràfica, econòmica i social devastadora a la Península Ibèrica i a les Illes Balears.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "peninsula" },
+      { id: 39, year: 1391, dateLabel: "1391", title: "Assalt als calls jueus (Pogroms)", desc: "Ona de violència antijueva a Castella, Corona d'Aragó i al Call de la ciutat de Mallorca.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "balears" },
+      { id: 40, year: 1412, dateLabel: "1412", title: "Compromís de Casp", desc: "Elecció de Ferran d'Antequera (dinastia Trastàmara) com a nou rei de la Corona d'Aragó.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "peninsula" },
+      { id: 41, year: 1450, dateLabel: "1450 - 1453", title: "Revolta Forana a Mallorca", desc: "Conflicte social entre la Part Forana (pagesos) i la Ciutat (oligarquia urbana) encapçalat per Simó Tort Ballester.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "balears" },
+      { id: 42, year: 1469, dateLabel: "1469", title: "Matrimoni d'Isabel de Castella i Ferran d'Aragó", desc: "Unió dinàstica de les dues grans corones hispàniques (cada regne manté les seves lleis i institucions).", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "peninsula" },
+      { id: 43, year: 1478, dateLabel: "1478", title: "Creació de la Inquisició espanyola", desc: "Tribunal eclesiàstic sota control de la monarquia per perseguir l'heretgia i els falsos conversos.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "peninsula" },
+      { id: 44, year: 1492, dateLabel: "1492", title: "Conquesta de Granada, expulsió dels jueus i arribada a Amèrica", desc: "Fi del darrer regne nassarita, decret d'uniformitat religiosa i expedició de Cristòfor Colom.", era: "Baixa Edat Mitjana i Reis Catòlics", scope: "peninsula" }
+    ];
+
+    let currentItems = [];
+    let score = 0;
+    let rounds = 0;
+    let roundSolved = false;
+    let draggedIndex = null;
+
+    // Navigation Tabs
+    function switchTab(tabId) {
+      ['simulador', 'teoria', 'timeline', 'criteris'].forEach(id => {
+        document.getElementById('view-' + id).classList.add('hidden');
+        document.getElementById('tab-' + id).classList.remove('tab-active');
+      });
+      document.getElementById('view-' + tabId).classList.remove('hidden');
+      document.getElementById('tab-' + tabId).classList.add('tab-active');
+    }
+
+    // Generate 4 random items from distinct eras/periods when possible
+    function newRound() {
+      roundSolved = false;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      const btnCheck = document.getElementById('btn-check');
+      btnCheck.disabled = false;
+      btnCheck.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      const scope = document.getElementById('filter-scope').value;
+      let pool = EVENTS_DB;
+      if (scope === 'balears') pool = EVENTS_DB.filter(e => e.scope === 'balears');
+      if (scope === 'peninsula') pool = EVENTS_DB.filter(e => e.scope === 'peninsula');
+
+      // Shuffle pool and pick 4 with different years
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const picked = [];
+      for (const ev of shuffled) {
+        if (!picked.some(p => p.year === ev.year)) {
+          picked.push(ev);
+        }
+        if (picked.length === 4) break;
+      }
+
+      // Ensure they are not already sorted in exact ascending order
+      const isAlreadySorted = picked.every((v, i, a) => !i || a[i - 1].year <= v.year);
+      if (isAlreadySorted) {
+        [picked[0], picked[1]] = [picked[1], picked[0]];
+      }
+
+      currentItems = picked;
+      renderQuizList(false);
+    }
+
+    function renderQuizList(showDates = false, isCorrectOrder = null) {
+      const container = document.getElementById('quiz-list');
+      container.innerHTML = '';
+
+      const sortedRef = [...currentItems].sort((a, b) => a.year - b.year);
+
+      currentItems.forEach((item, index) => {
+        const isItemInRightSpot = showDates && item.id === sortedRef[index].id;
+        let borderClass = 'border-slate-200 bg-white';
+        if (showDates) {
+          borderClass = isItemInRightSpot
+            ? 'border-emerald-400 bg-emerald-50/70'
+            : 'border-rose-400 bg-rose-50/70';
+        }
+
+        const badgeScope = item.scope === 'balears'
+          ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Illes Balears</span>'
+          : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Península</span>';
+
+        const card = document.createElement('div');
+        card.className = `card-drag flex items-center justify-between gap-3 p-4 rounded-xl border-2 ${borderClass} shadow-xs select-none`;
+        card.draggable = !roundSolved;
+
+        card.ondragstart = () => { draggedIndex = index; };
+        card.ondragover = (e) => { e.preventDefault(); };
+        card.ondrop = () => {
+          if (draggedIndex !== null && draggedIndex !== index && !roundSolved) {
+            const moved = currentItems.splice(draggedIndex, 1)[0];
+            currentItems.splice(index, 0, moved);
+            renderQuizList(false);
+          }
+        };
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm flex items-center justify-center shrink-0">
+              ${index + 1}º
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                <span class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</span>
+                ${badgeScope}
+                ${showDates ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-800 text-white">${item.dateLabel}</span>` : ''}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">${item.desc}</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+            <button onclick="moveItem(${index}, -1)" ${index === 0 || roundSolved ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 flex items-center justify-center font-bold text-slate-700 cursor-pointer" title="Pujar">↑</button>
+            <button onclick="moveItem(${index}, 1)" ${index === currentItems.length - 1 || roundSolved ? 'disabled' : ''} class="w-8 h-8 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-30 flex items-center justify-center font-bold text-slate-700 cursor-pointer" title="Baixar">↓</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function moveItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= currentItems.length || roundSolved) return;
+      [currentItems[index], currentItems[target]] = [currentItems[target], currentItems[index]];
+      renderQuizList(false);
+    }
+
+    function checkOrder() {
+      if (roundSolved) return;
+      roundSolved = true;
+      rounds++;
+
+      const sorted = [...currentItems].sort((a, b) => a.year - b.year);
+      const isCorrect = currentItems.every((item, idx) => item.id === sorted[idx].id);
+
+      if (isCorrect) score += 1;
+      document.getElementById('score-val').textContent = score;
+      document.getElementById('rounds-val').textContent = rounds;
+
+      const btnCheck = document.getElementById('btn-check');
+      btnCheck.disabled = true;
+      btnCheck.classList.add('opacity-50', 'cursor-not-allowed');
+
+      renderQuizList(true, isCorrect);
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'rounded-xl p-4 mb-6 text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>🎉 Correcte! (+1,00 punt segons rúbrica UIB).</strong> Has ordenat perfectament tots els esdeveniments de més antic a més recent.`;
+      } else {
+        fb.className = 'rounded-xl p-4 mb-6 text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        const correctList = sorted.map((e, i) => `<li><strong>${i + 1}.</strong> ${e.title} <em>(${e.dateLabel})</em></li>`).join('');
+        fb.innerHTML = `<strong>❌ Seqüència incorrecta (0,00 punts segons rúbrica UIB).</strong> L'ordre cronològic correcte era:<ul class="mt-2 ml-4 space-y-1">${correctList}</ul>`;
+      }
+    }
+
+    // Render Theory Section
+    function renderTheory() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const eraSelected = document.getElementById('era-filter').value;
+      const container = document.getElementById('theory-container');
+      container.innerHTML = '';
+
+      const eras = [...new Set(EVENTS_DB.map(e => e.era))];
+
+      eras.forEach(era => {
+        if (eraSelected !== 'all' && eraSelected !== era) return;
+
+        const items = EVENTS_DB.filter(e =>
+          e.era === era &&
+          (e.title.toLowerCase().includes(query) ||
+           e.desc.toLowerCase().includes(query) ||
+           e.dateLabel.toLowerCase().includes(query))
+        );
+
+        if (items.length === 0) return;
+
+        const block = document.createElement('div');
+        block.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm';
+        block.innerHTML = `
+          <div class="bg-slate-900 text-white px-6 py-3.5 flex items-center justify-between">
+            <h3 class="font-bold text-base sm:text-lg">${era}</h3>
+            <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full">${items.length} fites clau</span>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${items.map(item => `
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-blue-800">${item.dateLabel}</span>
+                    <span class="font-bold text-slate-900">${item.title}</span>
+                    ${item.scope === 'balears' ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Illes Balears</span>' : ''}
+                  </div>
+                  <p class="text-sm text-slate-600 mt-1">${item.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    // Render Timeline Section
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = EVENTS_DB.map(item => `
+        <div class="relative pl-6">
+          <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full ${item.scope === 'balears' ? 'bg-indigo-600' : 'bg-blue-600'} border-2 border-white shadow"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wide ${item.scope === 'balears' ? 'text-indigo-700' : 'text-blue-700'}">${item.dateLabel}</span>
+            ${item.scope === 'balears' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">BALEARS</span>' : ''}
+          </div>
+          <h4 class="font-bold text-slate-900 text-base">${item.title}</h4>
+          <p class="text-sm text-slate-600">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Init
+    newRound();
+    renderTheory();
+    renderTimeline();
+  </script>
+</body>
+</html>
